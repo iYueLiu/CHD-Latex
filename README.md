@@ -6,43 +6,40 @@
 [![Compiler](https://img.shields.io/badge/Compiler-XeLaTeX-2C6EBB)](https://tug.org/xetex/)
 [![University](https://img.shields.io/badge/Chang'an%20University-Doctoral%20Thesis-8C1D40)](https://www.chd.edu.cn/)
 
-CHD-Latex 是面向长安大学中文博士学位论文的 LaTeX 模板，提供封面、声明、中英文摘要、目录、图表清单、主要符号表、正文、参考文献、附录、研究成果、致谢和书脊等基本结构。
+CHD-Latex 是面向长安大学中文博士学位论文的 LaTeX 模板，支持在 Overleaf 和本地编译。模板包含中英文封面、声明、中英文摘要、目录、图表清单、主要符号表、正文、参考文献、附录、研究成果、致谢及独立书脊。
 
-模板依据学校公开的 **《长安大学研究生学位论文撰写规范》** 开发：
-
-> [查看学校规范 PDF（24 页）](https://xxgk.chd.edu.cn/_mediafile/zerui87/2014/10/20/2opzjtyy3y.pdf)
+[下载模板 ZIP](https://github.com/chdliuyue/CHD-Latex/archive/refs/heads/main.zip) · [快速开始](#快速开始) · [字体说明](#字体说明) · [常见问题](#常见问题)
 
 > [!IMPORTANT]
-> 本项目是由个人维护的非官方模板，不代表长安大学研究生院或任何学院的官方发布。学校和学院的学位论文要求可能更新；正式送审、答辩或归档前，请以当年有效文件及学院通知为准。
+> 本项目由个人维护，依据长安大学公开的[《长安大学研究生学位论文撰写规范》](https://xxgk.chd.edu.cn/_mediafile/zerui87/2014/10/20/2opzjtyy3y.pdf)编写。学校和学院的要求可能调整，送审、答辩和归档前请以当年有效文件及学院通知为准。
 
 ## 模板特点
 
-- 使用 **XeLaTeX** 编译，支持中文论文排版。
-- 个人信息集中保存在 `config/metadata.tex`，正文文件不需要反复修改封面字段。
-- 中英文封面、独创性声明和知识产权权属声明自动生成。
-- 前置部分使用小写罗马数字，正文至致谢使用阿拉伯数字连续编号。
-- 正文采用双面版式，自动生成奇偶页不同的页眉。
-- 图、表和公式按章编号，并提供三线表、脚注和附录示例。
-- 参考文献采用 GB/T 7714 数字顺序制和上标引用格式。
-- 支持 Overleaf；缺少 Windows 字体时自动使用开源字体回退。
-- 书脊由 `spine.tex` 单独生成，不会并入电子版论文。
+- 使用 **XeLaTeX** 排版，使用 **BibTeX** 处理参考文献。
+- 在 `config/metadata.tex` 中集中填写封面信息，自动生成中英文封面、论文独创性声明和论文知识产权权属声明。
+- 从中文摘要开始使用小写罗马数字编页码，正文从第 1 页开始，采用双面版式和奇偶页眉。
+- 支持四级标题自动编号，目录默认显示至三级标题。
+- 图、表和公式按章编号，提供三线表、脚注、交叉引用和附录示例。
+- 参考文献采用 GB/T 7714 数字顺序制，正文使用上标引用，文后题名保留 BibTeX 条目中的大小写。
+- 支持为封面“博士学位论文”六字单独指定华文中宋。缺少指定字体时，模板自动选择备用字体。
+- 书脊由 `spine.tex` 单独生成，不并入论文主文档。
 
 ## 快速开始
 
-### 方法一：Overleaf
+### 使用 Overleaf
 
-1. 下载本仓库 ZIP 文件并上传至 Overleaf，或在 Overleaf 中从 GitHub 导入本项目。
-2. 打开项目设置，将编译器选择为 **XeLaTeX**。
-3. 将主文档设置为 `main.tex`。
-4. 修改 `config/metadata.tex` 中的论文信息。
-5. 替换摘要、章节、研究成果和致谢中的示例内容。
-6. 点击 **Recompile** 生成论文 PDF。
+1. [下载本仓库 ZIP 文件](https://github.com/chdliuyue/CHD-Latex/archive/refs/heads/main.zip)，在 Overleaf 中上传 ZIP 创建项目。
+2. 在项目设置中选择 **XeLaTeX** 编译器，将主文档设为 `main.tex`。
+3. 点击 **Recompile**，确认示例论文可以生成 PDF。
+4. 修改 `config/metadata.tex` 中的封面信息，替换摘要、正文、参考文献、研究成果和致谢等示例内容。
+5. 按需调整 `main.tex` 中的章节顺序和可选模块，重新编译并检查 PDF。
 
-> Overleaf 通常不提供宋体、黑体和 Times New Roman。模板会自动回退到 Fandol 中文字体和 TeX Gyre Termes，以保证在线编译稳定。最终归档如要求严格核验指定字体，建议在安装了学校要求字体的本机环境中重新生成并检查终稿。
+> [!TIP]
+> 仓库未附带华文中宋字体文件。若需在 Overleaf 中为封面“博士学位论文”六字指定华文中宋，请参阅[字体说明](#字体说明)。
 
-### 方法二：本地编译
+### 本地编译
 
-首先安装包含 XeLaTeX、BibTeX、`ctex` 和 `gbt7714` 等宏包的 TeX 发行版，例如 TeX Live 或 MiKTeX。
+安装 TeX Live 或 MiKTeX，确保可以使用 XeLaTeX、BibTeX、`latexmk` 以及 `ctex`、`gbt7714` 等宏包。
 
 ```bash
 git clone https://github.com/chdliuyue/CHD-Latex.git
@@ -50,7 +47,9 @@ cd CHD-Latex
 latexmk main.tex
 ```
 
-仓库中的 `latexmkrc` 已将 XeLaTeX 设置为默认编译引擎。若未安装 `latexmk`，可手动执行：
+如果已下载并解压 ZIP，可直接在包含 `main.tex` 的目录中运行 `latexmk main.tex`。仓库中的 `latexmkrc` 已将 XeLaTeX 设为默认编译引擎。
+
+未安装 `latexmk` 时，可依次运行以下命令。
 
 ```bash
 xelatex main.tex
@@ -59,138 +58,153 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-清理辅助文件：
+编译结果为 `main.pdf`。如需清理辅助文件，可运行 `latexmk -c`。
 
-```bash
-latexmk -c
-```
+### 单独生成书脊
 
-单独生成书脊：
+在 `spine.tex` 中修改 `\spinetitle` 和 `\spineauthor`，然后运行以下命令。
 
 ```bash
 xelatex spine.tex
 ```
 
-生成的 `spine.pdf` 仅用于装订设计，不应与 `main.pdf` 合并后提交电子版论文。
+书脊文件独立维护，不会自动读取 `config/metadata.tex`。生成的 `spine.pdf` 仅用于装订，请勿将其合并到电子版论文中。
 
 ## 文件结构
 
 ```text
 CHD-Latex/
 ├── main.tex                         # 论文主入口与装订顺序
-├── chduthesis.cls                   # 模板类：页面、字体、标题、页眉页脚等
-├── latexmkrc                        # latexmk 的 XeLaTeX 编译配置
-├── spine.tex                        # 独立书脊文件
+├── chduthesis.cls                   # 页面、字体、标题、页眉页脚等排版设置
+├── latexmkrc                        # latexmk 编译配置
+├── spine.tex                        # 独立书脊
 ├── config/
-│   └── metadata.tex                 # 封面及论文元数据
+│   └── metadata.tex                 # 中英文封面信息
 ├── frontmatter/
 │   ├── abstract-cn.tex              # 中文摘要
 │   ├── abstract-en.tex              # 英文摘要
 │   └── symbols.tex                  # 主要符号表
 ├── chapters/
-│   ├── chapter01.tex                # 正文章节及引用、脚注示例
+│   ├── chapter01.tex                # 正文章节、文献引用和脚注示例
 │   ├── chapter02.tex                # 公式、插图和三线表示例
-│   └── conclusion.tex               # 无章号结论
+│   └── conclusion.tex               # 结论与展望（不编章号）
 ├── appendices/
 │   └── appendix-a.tex               # 附录示例
 ├── backmatter/
 │   ├── achievements.tex             # 攻读学位期间取得的研究成果
 │   └── acknowledgements.tex         # 致谢
 ├── references/
+│   ├── chdu-numerical.bst           # GB/T 7714 数字顺序制参考文献样式
 │   └── references.bib               # BibTeX 文献数据库
 └── images/
-    ├── logo1.jpg                     # 校徽图像
-    └── logo2.png                     # 校名字样
+    ├── logo1.jpg                    # 校徽图像
+    └── logo2.png                    # 校名字样
 ```
 
-## 第一步：填写论文信息
+如需使用自备的华文中宋字体，可在与 `main.tex` 同级的位置新建 `fonts/` 目录。
 
-打开 `config/metadata.tex`，修改以下字段：
+## 填写论文信息
 
-| 命令 | 内容 |
-|---|---|
-| `\chdclassification{}` | 中国图书馆分类号 |
-| `\chdstudentid{}` | 学号，不需要重复填写学校代码 10710 |
-| `\chdtitlecn{}` | 中文论文题目 |
-| `\chdtitleen{}` | 英文论文题目 |
-| `\chdauthorcn{}` / `\chdauthoren{}` | 中英文作者姓名 |
-| `\chdsupervisorcn{}` / `\chdsupervisoren{}` | 中英文导师信息 |
-| `\chddegreecategory{}` | 申请学位类别，例如“工学博士” |
-| `\chdmajor{}` | 学科专业名称 |
-| `\chdsubmitdate{}` | 论文提交日期 |
-| `\chddefensedate{}` | 论文答辩日期 |
-
-例如：
+打开 `config/metadata.tex`，将示例内容替换为自己的信息。
 
 ```latex
+% 中文封面
 \chdclassification{U491}
 \chdstudentid{2023000000}
 \chdtitlecn{论文中文题目}
-\chdtitleen{English Dissertation Title}
 \chdauthorcn{张\quad 三}
-\chdauthoren{Zhang San}
 \chdsupervisorcn{李\quad 教授}
-\chdsupervisoren{Prof. Li}
 \chddegreecategory{工学博士}
 \chdmajor{交通运输工程}
 \chdsubmitdate{2026 年 4 月 10 日}
 \chddefensedate{2026 年 5 月 20 日}
+
+% 英文封面
+\chdtitleen{English Dissertation Title}
+\chdauthoren{Zhang San}
+\chdsupervisoren{Prof. Li}
 ```
 
-请按学院最终要求核对姓名空格、导师职称、专业名称和日期写法。
+- `\chdclassification` 填写中图分类号。
+- `\chdstudentid` 只填写学号，模板会自动添加学校代码 `10710-`。
+- `\chddegreecategory` 和 `\chdmajor` 分别填写申请学位类别和学科专业名称。
+- 请按学院要求核对中英文姓名、导师职称、论文提交日期和答辩日期。
 
-## 第二步：组织论文内容
+## 组织论文内容
 
 ### 摘要与关键词
 
-- 中文摘要：`frontmatter/abstract-cn.tex`
-- 英文摘要：`frontmatter/abstract-en.tex`
-- 中文关键词：`\chdkeywords{关键词一，关键词二，关键词三}`
-- 英文关键词：`\chdkeywordsEN{keyword one, keyword two, keyword three}`
+中文摘要和英文摘要分别写在 `frontmatter/abstract-cn.tex` 和 `frontmatter/abstract-en.tex` 中。保留文件中的 `chdabstractbody` 环境，在各自摘要末尾填写关键词。
 
-中英文摘要的研究目的、方法、主要结果、结论和关键词应保持一致。
+```latex
+% 中文摘要文件
+\chdkeywords{关键词一，关键词二，关键词三}
 
-### 正文章节
+% 英文摘要文件
+\chdkeywordsEN{keyword one, keyword two, keyword three}
+```
 
-在 `chapters/` 中新建或修改章节文件，并在 `main.tex` 中按顺序加入：
+中英文摘要的研究目的、方法、结果和结论应一致，关键词应相互对应。
+
+### 正文章节与四级标题
+
+在 `chapters/` 下新建章节文件，并在 `main.tex` 中按顺序引入。例如，新建 `chapters/chapter03.tex` 后，在结论与展望之前加入第三章。
 
 ```latex
 \include{chapters/chapter01}
 \include{chapters/chapter02}
 \include{chapters/chapter03}
+\include{chapters/conclusion}
 ```
 
-普通章节使用：
+章、节、条和四级标题分别使用以下命令。
 
 ```latex
-\chapter{章节题目}
-\section{一级节题目}
-\subsection{二级节题目}
+\chapter{研究方法}
+\section{模型构建}
+\subsection{模型设计}
+\subsubsection{输入变量}
+\subsubsection{模型结构}
+\subsection{模型训练}
+\subsubsection{参数设置}
 ```
 
-结论按学校规范独立成章但不编章号，模板已在 `chapters/conclusion.tex` 中使用 `\chdchapterstar{结论}` 实现。
+四级标题在每个三级标题下从 `1.` 开始编号。上例中的三个四级标题依次显示为“1. 输入变量”“2. 模型结构”和“1. 参数设置”。无需手动添加序号，四级标题默认不进入目录。
 
-### 图、表、公式、脚注和引用
+### 结论与展望
 
-可直接参考以下示例文件：
+`chapters/conclusion.tex` 使用以下命令生成独立的无编号章，并将章名写入目录。
 
-- `chapters/chapter01.tex`：文献引用和页下注；
-- `chapters/chapter02.tex`：按章编号的公式、插图和三线表；
-- `appendices/appendix-a.tex`：附录及 A1、A2 等编号；
-- `references/references.bib`：BibTeX 文献条目。
+```latex
+\chdchapterstar{结论与展望}
+```
 
-正文引用示例：
+### 图、表、公式与脚注
+
+| 示例文件 | 内容 |
+|---|---|
+| `chapters/chapter01.tex` | 文献引用、页下注 |
+| `chapters/chapter02.tex` | 数学公式、插图、三线表及交叉引用 |
+| `appendices/appendix-a.tex` | 附录及独立编号示例 |
+
+### 参考文献
+
+将 BibTeX 条目保存在 `references/references.bib` 中。正文通过 `\cite` 引用文献，多个引用键之间用英文逗号分隔。
 
 ```latex
 已有研究提出了相应方法\cite{gipps1981}。
-多篇文献会自动排序和压缩\cite{gipps1981,treiber2000,bishop2006}。
+多篇文献可以合并引用\cite{gipps1981,treiber2000,bishop2006}。
 ```
 
-## 第三步：按需要增删模块
+模板使用仓库内的 `references/chdu-numerical.bst`。正文引用序号自动排序和压缩，参考文献表保留 `title` 字段中的原始大小写。导入文献后，请核对英文题名中的专有名词、模型名称和缩写。
+
+## 调整可选模块
+
+以下设置均在 `main.tex` 中修改。行首加 `%` 可停用对应模块，删除 `%` 即可恢复。
 
 ### 图表清单
 
-论文中图表较少时，可在 `main.tex` 中注释：
+图清单和表清单可以分别启用或停用。
 
 ```latex
 % \chdlistoffigures
@@ -199,112 +213,120 @@ CHD-Latex/
 
 ### 主要符号表
 
-不需要主要符号表时，注释：
-
 ```latex
 % \include{frontmatter/symbols}
 ```
 
 ### 附录
 
-没有附录时，同时注释：
+没有附录时，请同时注释附录切换命令和所有附录文件的引入命令。
 
 ```latex
 % \chdappendices
 % \include{appendices/appendix-a}
 ```
 
-## 已实现的主要格式
+## 主要排版设置
 
-| 项目 | 模板实现 |
+| 项目 | 模板默认设置 |
 |---|---|
-| 纸张与页边距 | A4；上、下、左、右分别为 25、25、30、20 mm |
-| 正文 | 小四号宋体，1.5 倍行距，段前段后 0，首行缩进 2 字符 |
-| 章、节、条标题 | 三号、四号、小四号黑体；标题单倍行距；段前段后各 0.5 行 |
-| 页码 | 摘要至符号表使用小写罗马数字；第一章至致谢使用阿拉伯数字 |
-| 页眉 | 奇数页显示章号与章题；偶数页显示“长安大学博士学位论文” |
-| 图、表和公式 | 按章编号；图题置下，表题置上；提供三线表样式 |
-| 参考文献 | GB/T 7714 数字顺序制；正文采用排序压缩的上标序号 |
+| 纸张与页边距 | A4，上下各 25 mm，左 30 mm，右 20 mm |
+| 正文 | 小四号宋体，1.5 倍行距，段间距为 0，首行缩进 2 个汉字 |
+| 章、节、条标题 | 分别为三号、四号、小四号黑体，单倍行距，段前段后各 0.5 行 |
+| 四级标题 | 小四号黑体，在每个三级标题下独立编号，默认不进入目录 |
+| 页码 | 中文摘要起使用小写罗马数字，第一章起使用阿拉伯数字重新编号 |
+| 正文页眉 | 奇数页显示章号与章题，偶数页显示“长安大学博士学位论文” |
+| 图、表和公式 | 按章编号，图题在下，表题在上 |
+| 参考文献 | GB/T 7714 数字顺序制，上标引用，保留文献题名的原始大小写 |
 | 附录 | 图、表和公式采用 A1、A2 等编号 |
-| 页面起始 | 每章另起一页，但不强制从奇数页开始，文档类使用 `openany` |
-| 正反面 | 封面与声明按单面材料处理；从中文摘要开始进入双面正文 |
-| 目录范围 | 从第一章开始；结论、参考文献、附录、研究成果和致谢进入目录 |
-
-完整要求请直接查阅[学校规范 PDF](https://xxgk.chd.edu.cn/_mediafile/zerui87/2014/10/20/2opzjtyy3y.pdf)。
-
-## 提交前检查清单
-
-以下内容无法仅靠 LaTeX 模板自动保证，需要作者人工检查：
-
-- [ ] 已确认当年研究生院和所在学院的最新论文模板及提交要求。
-- [ ] 所有示例文字、占位内容和示例参考文献均已删除或替换。
-- [ ] 中文封面、英文封面、专业名称、导师信息和日期准确无误。
-- [ ] 论文独创性声明和知识产权权属声明已按要求亲笔签名并填写日期。
-- [ ] 中英文摘要内容一致，关键词对应。
-- [ ] 中文摘要、论文篇幅和参考文献构成满足当前有效要求。
-- [ ] 所有图、表、公式在正文中均有引用，编号连续，图题和表题准确。
-- [ ] 图中文字、坐标、符号和计量单位清晰且与正文一致。
-- [ ] 文献条目信息完整，正文引用与文后参考文献一一对应。
-- [ ] 图表清单、符号表和附录已按论文实际内容保留或删除。
-- [ ] 本地终稿字体、页边距、分页、页眉页脚和空白页已经逐页检查。
-- [ ] 书脊文件未误并入电子版论文 PDF。
-
-所链接规范中给出的博士论文内容性参考包括：中文摘要一般为 800--1200 字，关键词一般为 3--8 个，论文一般不少于 6 万字；博士论文参考文献一般不少于 80 篇，其中期刊文献不少于 80%，国外文献不少于 20 篇，并以近 5 年文献为主。由于这些要求可能调整，请勿将上述数字替代当年正式通知。
+| 章节起始页 | 普通章节另起一页，使用 `openany`，不强制从奇数页开始 |
+| 单双面印刷 | 封面与声明按单面材料处理，从中文摘要开始双面排版 |
+| 目录范围 | 从第一章开始，收录结论与展望、参考文献、附录、研究成果和致谢 |
 
 ## 字体说明
 
-模板按以下顺序选择字体：
-
-| 内容 | 优先字体 | Overleaf 或缺失时回退 |
+| 使用位置 | 优先使用 | 缺少时回退 |
 |---|---|---|
-| 中文正文 | 宋体（SimSun） | Fandol 中文字体 |
-| 中文标题 | 黑体（SimHei） | Fandol 中文字体 |
-| 封面中文 | 华文中宋（STZhongsong） | 黑体 |
-| 英文、数字和拉丁字符 | Times New Roman | TeX Gyre Termes |
+| 中文正文 | 宋体（SimSun） | `ctex` 默认中文字体，Overleaf 环境通常为 Fandol 宋体 |
+| 中文章节标题 | 黑体（SimHei） | `ctex` 默认黑体，Overleaf 环境通常为 Fandol 黑体 |
+| 封面“博士学位论文”六字 | `fonts/STZHONGS.TTF` | 先尝试系统华文中宋（STZhongsong），再回退到黑体 |
+| 英文、数字和拉丁字母 | Times New Roman | TeX Gyre Termes |
 
-字体回退以稳定编译为目标，不等同于学校指定商业字体的逐字形复现。
+### 指定封面华文中宋
+
+1. 在项目根目录下新建 `fonts/` 文件夹，与 `main.tex` 同级。
+2. 将可用的华文中宋字体文件放入该文件夹，确保路径为 `fonts/STZHONGS.TTF`。在 Overleaf 中请注意文件名大小写。
+3. 重新编译 `main.tex`，检查中文封面。
+
+该设置只影响封面上的“博士学位论文”六字，论文中文题名仍使用二号宋体加粗。没有提供字体文件时，模板会自动回退，无需修改类文件。
+
+## 提交前检查清单
+
+- [ ] 已核对当年研究生院和所在学院的论文格式及提交要求。
+- [ ] 已删除或替换所有示例文字、占位内容和示例参考文献。
+- [ ] 中英文题名、作者、专业、导师、学号和日期准确无误。
+- [ ] 独创性声明和知识产权权属声明已按要求签名并填写日期。
+- [ ] 中英文摘要内容一致，关键词相互对应。
+- [ ] 摘要字数、论文篇幅和参考文献构成符合当前要求。
+- [ ] 图表及公式编号连续，正文引用正确，图题和表题位置正确。
+- [ ] 图中文字清晰，符号、坐标和计量单位前后一致。
+- [ ] 正文引用与文后参考文献一一对应，英文题名大小写准确。
+- [ ] 已按论文内容保留或移除图表清单、主要符号表和附录。
+- [ ] 已逐页检查终稿字体、页边距、分页、页眉页脚和空白页。
+- [ ] 已单独核对书脊上的题目和姓名，电子版论文未合并书脊。
+
+学校公开的[《长安大学研究生学位论文撰写规范》](https://xxgk.chd.edu.cn/_mediafile/zerui87/2014/10/20/2opzjtyy3y.pdf)第 1、6、8 页列出了博士论文的篇幅、摘要和参考文献要求。下表仅供对照该版本，提交时请核对当年有效要求。
+
+| 项目 | 所链接规范中的参考值 |
+|---|---|
+| 论文篇幅 | 一般不少于 6 万字 |
+| 中文摘要 | 一般约 800–1200 字 |
+| 关键词 | 一般为 3–8 个 |
+| 参考文献 | 一般不少于 80 篇，期刊文献占比不少于 80%，国外文献不少于 20 篇，以近 5 年的文献为主 |
 
 ## 常见问题
 
-### 为什么必须选择 XeLaTeX？
+### 为什么必须使用 XeLaTeX？
 
-`chduthesis.cls` 使用 `fontspec` 和 `xeCJK` 管理中英文字体，并会在其他编译引擎下主动报错。
+`chduthesis.cls` 使用 `fontspec` 和 `xeCJK` 管理中英文字体，并在加载时检查编译引擎。请在 Overleaf 中选择 XeLaTeX，或在本地运行 `latexmk main.tex`。
 
-### 为什么修改 BibTeX 后参考文献没有更新？
+### 为什么修改了参考文献，PDF 中却没有更新？
 
-完整编译需要依次运行 XeLaTeX、BibTeX、XeLaTeX、XeLaTeX。使用 `latexmk main.tex` 或 Overleaf 自动编译可以完成这些步骤。
+先确认正文中的引用键与 `references/references.bib` 一致，并保留 `references/chdu-numerical.bst`。重新运行 `latexmk main.tex`，或按 XeLaTeX、BibTeX、XeLaTeX、XeLaTeX 的顺序手动编译。
 
 ### 为什么目录、引用或图表编号显示异常？
 
-交叉引用和目录通常需要多次编译。请执行 `latexmk main.tex`；若问题仍存在，可先执行 `latexmk -c` 清理辅助文件后重新编译。
+交叉引用和目录需要多轮编译。先检查标签是否重复或拼写有误。本地编译时，可运行 `latexmk -c` 清理辅助文件，再运行 `latexmk main.tex`。
 
-### 为什么 Overleaf 与本地输出的字体略有不同？
+### 为什么四级标题有编号，却没有出现在目录中？
 
-两种环境可用字体不同。Overleaf 会使用模板定义的开源回退字体，本地安装宋体、黑体、华文中宋和 Times New Roman 后会优先使用这些字体。
+模板将正文编号和目录显示分别设置为四级和三级。使用 `\subsubsection{标题}` 会自动编号，使用 `\subsubsection*{标题}` 可取消该标题的编号。
+
+### 为什么 Overleaf 和本地生成的 PDF 字体或分页不同？
+
+两种环境可用的字体可能不同。备用字体的字宽和字形会影响换行与分页。请按[字体说明](#字体说明)检查编译环境，并在生成终稿的环境中逐页核对 PDF。
 
 ### 可以用于硕士学位论文吗？
 
-当前模板类、封面、页眉和元数据按**博士学位论文**设计，并非硕士论文模板。直接用于硕士论文前，需要根据学校对应规范修改封面、页眉、学位类别和相关结构。
+本模板按博士学位论文设计。用于硕士论文前，请根据对应规范调整封面、页眉、学位类别和论文结构。
 
 ## 问题反馈与贡献
 
-如果发现排版与学校最新要求不一致，欢迎提交 [Issue](https://github.com/chdliuyue/CHD-Latex/issues)，并尽量附上：
+欢迎通过 [Issue](https://github.com/chdliuyue/CHD-Latex/issues) 反馈问题。为便于复现，请尽量提供以下信息。
 
-1. 学校或学院正式文件的链接、标题和发布日期；
-2. 出现问题的最小 LaTeX 示例；
-3. 使用的 TeX 发行版、编译器和日志；
-4. 预期结果与实际结果的截图。
+1. 相关学校或学院文件的标题、发布日期和链接。
+2. 能复现问题的最小 LaTeX 示例，请先移除个人信息。
+3. 编译环境、TeX 发行版、编译器和相关日志。
+4. 预期效果与实际效果的截图。
 
-也欢迎通过 Pull Request 改进模板。涉及格式变更时，请说明依据，避免仅凭个人习惯修改全局样式。
+也欢迎提交 Pull Request。涉及全局排版调整时，请说明修改依据并附上前后对比。
 
 ## 许可证
 
-本仓库目前未包含 `LICENSE` 文件。在明确添加开源许可证之前，项目的复制、修改和再发布权限尚未被正式授予。建议维护者根据预期使用方式补充合适的许可证，并单独确认校徽、校名字样等图像资产的使用边界。
+本仓库目前未附带 `LICENSE` 文件。有关使用、修改或再发布的授权问题，请联系维护者。校徽、校名字样及字体文件的使用请遵循各自的授权条款。
 
 ## 致谢
 
-感谢长安大学公开学位论文撰写规范，以及 LaTeX、CTeX、`gbt7714` 等开源项目提供的排版基础。
+感谢长安大学公开学位论文撰写规范，感谢 LaTeX、CTeX 和 `gbt7714` 等开源项目的开发者与维护者。
 
----
-
-如果这个模板对你的博士论文写作有帮助，欢迎 Star 本仓库。正式提交前，请再次核对学校及学院当年的最新要求。
+如果这个模板对你的论文写作有帮助，欢迎 Star 本仓库。
