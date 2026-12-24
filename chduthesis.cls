@@ -72,6 +72,8 @@
 }
 
 % 章、节、条标题：三号/四号/小四号黑体，单倍行距，段前后各 0.5 行。
+% 四级标题在每个三级标题内从 1. 开始编号，目录层级保持不变。
+\setcounter{secnumdepth}{3}
 \ctexset{
   chapter={
     name={第,章},
@@ -98,6 +100,8 @@
     fixskip=true
   },
   subsubsection={
+    number={\arabic{subsubsection}},
+    aftername={.\enspace},
     format=\raggedright\singlespacing\heiti\zihao{-4}\bfseries,
     beforeskip=0.5\baselineskip,
     afterskip=0.5\baselineskip,
@@ -241,7 +245,11 @@
       \hspace*{-10mm}\IfFileExists{images/logo2.png}{\includegraphics[width=54mm]{images/logo2.png}}{\chdcoverfont\zihao{1}长安大学}
 
       \vspace*{-3.4mm}
-      {\hspace*{-10mm}\chdcoverfont\fontsize{42pt}{50pt}\selectfont\bfseries
+      {\hspace*{-10mm}%
+       \IfFileExists{fonts/STZHONGS.TTF}
+         {\CJKfontspec[Path=fonts/]{STZHONGS.TTF}}
+         {\chdcoverfont}%
+       \fontsize{45pt}{50pt}\selectfont\mdseries
        博\hspace{0.35em}士\hspace{0.35em}学\hspace{0.35em}位\hspace{0.35em}论\hspace{0.35em}文\par}
 
       \vspace*{12mm}
@@ -251,15 +259,15 @@
       {\hspace*{-10mm}\songti\zihao{3}\chd@authorcn\par}
     \end{center}
 
-    \vspace*{-1mm}
+    \vspace*{10mm}
     \begin{center}
       \singlespacing\songti\zihao{4}
       \renewcommand{\arraystretch}{1.8}
       \setlength{\tabcolsep}{0.55em}
       \hspace*{-10mm}\begin{tabular}{l c l c}
         导师姓名职称 & \multicolumn{3}{c}{\makebox[100mm][c]{\chd@supervisorcn}} \\ \cline{2-4}
-        申请学位类别 & \makebox[32mm][c]{\chd@degreecategory} & 学科专业名称 & \makebox[45mm][c]{\chd@major} \\ \cline{2-2}\cline{4-4}
-        论文提交日期 & \makebox[32mm][c]{\chd@submitdate} & 论文答辩日期 & \makebox[45mm][c]{\chd@defensedate} \\ \cline{2-2}\cline{4-4}
+        申请学位类别 & \makebox[34mm][c]{\chd@degreecategory} & 学科专业名称 & \makebox[43mm][c]{\chd@major} \\ \cline{2-2}\cline{4-4}
+        论文提交日期 & \makebox[34mm][c]{\chd@submitdate} & 论文答辩日期 & \makebox[43mm][c]{\chd@defensedate} \\ \cline{2-2}\cline{4-4}
         学位授予单位 & \multicolumn{3}{c}{\makebox[100mm][c]{\chd@university}} \\ \cline{2-4}
       \end{tabular}
     \end{center}
