@@ -8,7 +8,7 @@
 
 CHD-Latex 是面向长安大学中文博士学位论文的 LaTeX 模板，支持在 Overleaf 和本地编译。模板包含中英文封面、声明、中英文摘要、目录、图表清单、主要符号表、正文、参考文献、附录、研究成果、致谢及独立书脊。
 
-[下载模板 ZIP](https://github.com/chdliuyue/CHD-Latex/archive/refs/heads/main.zip) · [快速开始](#快速开始) · [字体说明](#字体说明) · [常见问题](#常见问题)
+[下载模板 ZIP](https://github.com/iYueLiu/CHD-Latex/archive/refs/heads/main.zip) · [快速开始](#快速开始) · [字体说明](#字体说明) · [常见问题](#常见问题)
 
 > [!IMPORTANT]
 > 本项目由个人维护，依据长安大学公开的[《长安大学研究生学位论文撰写规范》](https://xxgk.chd.edu.cn/_mediafile/zerui87/2014/10/20/2opzjtyy3y.pdf)编写。学校和学院的要求可能调整，送审、答辩和归档前请以当年有效文件及学院通知为准。
@@ -28,7 +28,7 @@ CHD-Latex 是面向长安大学中文博士学位论文的 LaTeX 模板，支持
 
 ### 使用 Overleaf
 
-1. [下载本仓库 ZIP 文件](https://github.com/chdliuyue/CHD-Latex/archive/refs/heads/main.zip)，在 Overleaf 中上传 ZIP 创建项目。
+1. [下载本仓库 ZIP 文件](https://github.com/iYueLiu/CHD-Latex/archive/refs/heads/main.zip)，在 Overleaf 中上传 ZIP 创建项目。
 2. 在项目设置中选择 **XeLaTeX** 编译器，将主文档设为 `main.tex`。
 3. 点击 **Recompile**，确认示例论文可以生成 PDF。
 4. 修改 `config/metadata.tex` 中的封面信息，替换摘要、正文、参考文献、研究成果和致谢等示例内容。
@@ -42,7 +42,7 @@ CHD-Latex 是面向长安大学中文博士学位论文的 LaTeX 模板，支持
 安装 TeX Live 或 MiKTeX，确保可以使用 XeLaTeX、BibTeX、`latexmk` 以及 `ctex`、`gbt7714` 等宏包。
 
 ```bash
-git clone https://github.com/chdliuyue/CHD-Latex.git
+git clone https://github.com/iYueLiu/CHD-Latex.git
 cd CHD-Latex
 latexmk main.tex
 ```
@@ -312,7 +312,7 @@ CHD-Latex/
 
 ## 问题反馈与贡献
 
-欢迎通过 [Issue](https://github.com/chdliuyue/CHD-Latex/issues) 反馈问题。为便于复现，请尽量提供以下信息。
+欢迎通过 [Issue](https://github.com/iYueLiu/CHD-Latex/issues) 反馈问题。为便于复现，请尽量提供以下信息。
 
 1. 相关学校或学院文件的标题、发布日期和链接。
 2. 能复现问题的最小 LaTeX 示例，请先移除个人信息。
